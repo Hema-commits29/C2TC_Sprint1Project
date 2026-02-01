@@ -1,0 +1,44 @@
+package com.placement.Controller;
+
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.web.bind.annotation.*;
+
+import com.placement.Entity.Student_Entity;
+import com.placement.Service.Adm_Service;
+
+import java.util.List;
+
+@RestController //JSON response
+@RequestMapping("/admin")  //prefix for API
+public class AdminController {
+
+    @Autowired
+    private Adm_Service adminService;
+
+    @GetMapping("/student")
+    public List<Student_Entity> getAllStudents() { //return students data in JSON 
+        return adminService.getAllStudents();
+    }
+    
+ // ✅ POST – Add new student
+    @PostMapping("/student")
+    public Student_Entity addStudent(@RequestBody Student_Entity student) {
+        return adminService.addStudent(student);
+    }
+
+    // ✅ PUT – Update student
+    @PutMapping("/student/{id}")
+    public Student_Entity updateStudent(
+            @PathVariable Long id,
+            @RequestBody Student_Entity student) {
+        return adminService.updateStudent(id, student);
+    }
+
+    // ✅ DELETE – Delete student
+    @DeleteMapping("/student/{id}")
+    public String deleteStudent(@PathVariable Long id) {
+        adminService.deleteStudent(id);
+        return "Student deleted successfully";
+    }
+    
+}

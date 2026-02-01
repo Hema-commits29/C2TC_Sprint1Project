@@ -1,0 +1,22 @@
+package com.placement.Controller;
+
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.web.bind.annotation.*;
+
+import com.placement.Entity.Student_Entity;
+import com.placement.Service.Adm_Service;
+
+import java.util.List;
+
+@RestController //JSON response
+@RequestMapping("/admin")  //prefix for API
+public class AdminController {
+
+    @Autowired
+    private Adm_Service adminService;
+
+    @GetMapping("/student")
+    public List<Student_Entity> getAllStudents() { //return students data in JSON 
+        return adminService.getAllStudents();
+    }
+}

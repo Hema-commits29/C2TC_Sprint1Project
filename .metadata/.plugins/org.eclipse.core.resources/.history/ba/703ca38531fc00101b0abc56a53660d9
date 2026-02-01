@@ -1,0 +1,5 @@
+package com.placement.Repository;
+
+public interface Student_Repo {
+
+}
